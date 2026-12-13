@@ -1,15 +1,19 @@
-# Vectorized Autograd & Neural Network Engine (`micrograd-autograd-engine`)
+# Deep Learning & Calculus from Scratch (`autograd_engine`)
 
-Reverse-mode automatic differentiation `Tensor` engine, neural network layers (`Linear`, `LayerNorm`, `MLP`), `AdamW` / `SGD` optimizers, and numerically stable `cross_entropy_logits` built from scratch in `NumPy`.
+[![CI](https://github.com/yuvraj25bcs10443-create/Deep-Learning-Calculus-from-Scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/yuvraj25bcs10443-create/Deep-Learning-Calculus-from-Scratch/actions/workflows/ci.yml)
 
-## Highlights
-- **Broadcasting-Aware Backpropagation:** Handles arbitrary NumPy broadcasting via `_unbroadcast` gradient reduction.
-- **Finite-Difference Verification:** Central-difference gradient check across `Linear`, `LayerNorm`, `tanh`, and cross-entropy achieves `< 1e-6` max relative error.
-- **Non-Linear Convergence:** Trains a 3-layer MLP with `AdamW` on `make_moons` classification.
+Vectorized `NumPy` reverse-mode automatic differentiation `Tensor` engine, neural network layers (`Linear`, `LayerNorm`, `MLP`), `AdamW` / `SGD` optimizers, and numerically stable `cross_entropy_logits` built from first principles.
+
+## Verified Benchmark
+| Metric | Result |
+| :--- | :--- |
+| Central Finite-Difference Grad-Check Error | `6.35e-07` (max relative error) |
+| Two-Moons MLP (`818` params, `140` epochs, `AdamW`) | Loss `1.7239` $\rightarrow$ `0.0262` |
+| Train / Test Accuracy | `98.33%` / `100.0%` |
 
 ## Quickstart
-
 ```bash
+pip install -r requirements.txt
 pytest -v
 PYTHONPATH=src python -m autograd_engine.train_benchmark
 ```
