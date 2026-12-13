@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "micrograd-autograd-engine"
+version = "0.1.0"
+description = "Vectorized NumPy reverse-mode autograd engine, neural network layers, AdamW optimizer, and finite-difference gradient checks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

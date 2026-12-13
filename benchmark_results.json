@@ -1,0 +1,9 @@
+{
+  "max_relative_grad_check_error": 6.35e-07,
+  "param_count": 818,
+  "epochs": 140,
+  "initial_loss": 1.7239,
+  "final_loss": 0.0262,
+  "train_accuracy": 0.9833,
+  "test_accuracy": 1.0
+}
